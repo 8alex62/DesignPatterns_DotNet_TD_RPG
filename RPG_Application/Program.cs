@@ -1,16 +1,47 @@
-﻿namespace RPGCombatSimulator
+﻿using RPGCombatSimulator.Characters;
+using RPGCombatSimulator.Factories;
+
+namespace RPGCombatSimulator
 {
     internal class Program
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
             Console.WriteLine("=== RPG Combat Simulator ===\n");
 
-            // TODO: Create character factories
+            CharacterFactory warriorFactory = new WarriorFactory();
+            CharacterFactory mageFactory = new MageFactory();
+            CharacterFactory rogueFactory = new RogueFactory();
 
-            // TODO: Create two characters using factories
+            Character sauron = mageFactory.CreateCharacter("Sauron");
+            Character aragorn = warriorFactory.CreateCharacter("Aragorn");
 
-            // TODO: Simulate combat until one dies
+            Console.WriteLine("=== Initial Character Status ===");
+            Console.WriteLine(sauron.GetStatus());
+            Console.WriteLine(aragorn.GetStatus());
+
+            Console.WriteLine("\n=== Combat Start ===");
+
+            int round = 1;
+            while (sauron.IsAlive() && aragorn.IsAlive())
+            {
+                Console.WriteLine($"\n=== Round {round} ===");
+                sauron.Attack(aragorn);
+                Console.WriteLine(aragorn.GetStatus());
+                if (!aragorn.IsAlive())
+                {
+                    Console.WriteLine("\nAragorn has been defeated!");
+                    break;
+                }
+                aragorn.Attack(sauron);
+                Console.WriteLine(sauron.GetStatus());
+                if (!sauron.IsAlive())
+                {
+                    Console.WriteLine("\nSauron has been defeated!");
+                    break;
+                }
+                round++;
+            }
 
             Console.WriteLine("\n=== Combat Finished ===");
         }

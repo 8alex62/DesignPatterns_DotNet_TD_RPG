@@ -25,7 +25,7 @@ namespace RPGCombatSimulator.Characters
             Health = maxHealth;
             BaseDamage = baseDamage;
             _attackStrategy = attackStrategy;
-            //TODO: Set initial state()
+            _state = new HealthyState(this);
         }
 
         public void SetState(CharacterState newState)
@@ -41,15 +41,21 @@ namespace RPGCombatSimulator.Characters
                 return;
             }
 
-            int damage = (int)(_attackStrategy.CalculateDamage(BaseDamage) * _state.GetAttackModifier());
-            Console.WriteLine($"{Name} {_attackStrategy.GetAttackDescription()} dealing {damage} damage!");
+            int damage = (int)(
+                _attackStrategy.CalculateDamage(BaseDamage) * _state.GetAttackModifier()
+            );
+            Console.WriteLine(
+                $"{Name} {_attackStrategy.GetAttackDescription()} dealing {damage} damage!"
+            );
             target.TakeDamage(damage);
         }
 
         public void TakeDamage(int damage)
         {
             _state.TakeDamage(damage);
-            Console.WriteLine($"{Name} takes {damage} damage. Health: {Health}/{MaxHealth} ({_state.GetStateDescription()})");
+            Console.WriteLine(
+                $"{Name} takes {damage} damage. Health: {Health}/{MaxHealth} ({_state.GetStateDescription()})"
+            );
         }
 
         public bool IsAlive() => _state.CanAttack();
